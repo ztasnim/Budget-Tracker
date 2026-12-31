@@ -101,9 +101,9 @@ dialog label{display:block;margin-top:14px;font-weight:600}dialog small{display:
 </style>
 <dialog id="dlg" aria-labelledby="dt"><form id="df" novalidate><h2 id="dt" style="font-size:24px"></h2><div id="kinds" role="group" aria-label="What to add"></div><div id="dfs"></div><button type="button" class="t" id="dd" data-a="del" style="margin-top:10px">Delete</button><p id="de" class="bad" role="alert" style="margin-top:10px"></p>
 <div class="row act"><button style="flex:1">Save</button><button type="button" class="q" data-a="close">Cancel</button></div></form></dialog>
-<dialog id="sdlg" aria-labelledby="st"><form id="sf"><h2 id="st" style="font-size:24px">Sync your devices</h2><p class="soft" style="margin-top:8px">Use the same email and password on your laptop and your phone.</p>
-<label for="y-mail">Email<input id="y-mail" type="email" autocomplete="username" required></label><label for="y-pass">Password<input id="y-pass" type="password" autocomplete="current-password" required></label>
-<p id="ye" class="bad" role="alert" style="margin-top:12px"></p><div class="row act"><button style="flex:1">Sign in and sync</button><button type="button" class="q" data-a="syncclose">Cancel</button></div></form></dialog>
+<dialog id="sdlg" aria-labelledby="st"><form id="sf"><h2 id="st" style="font-size:24px">Sync your devices</h2><p class="soft" style="margin-top:8px">Create your login once, on one device. Then sign in with the same email and password on the other.</p>
+<label for="y-mail">Email<input id="y-mail" type="email" autocomplete="username" required></label><label for="y-pass">Password<small>At least 10 characters, and not one you use elsewhere.</small><input id="y-pass" type="password" autocomplete="current-password" required></label>
+<p id="ye" class="bad" role="alert" style="margin-top:12px"></p><div class="act" style="display:grid;gap:10px"><button>Sign in and sync</button><button type="button" class="q" data-a="signup">First time? Create my login</button><button type="button" class="t" data-a="syncclose">Cancel</button></div></form></dialog>
 <div id="toast" class="row" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
 
 <script>
@@ -382,6 +382,11 @@ const chips=()=>document.querySelectorAll('.chips button').forEach(x=>x.setAttri
 const acts={
   restore(){$('file').click()},
   sync(){$('ye').textContent='';$('y-mail').value=C.mail||'';$('sdlg').showModal()},syncclose(){$('y-pass').value='';$('sdlg').close()},
+  async signup(){const e=$('y-mail').value.trim(),p=$('y-pass').value;if(!e||p.length<10){$('ye').textContent='Enter your email and a password of at least 10 characters.';return}
+    $('ye').textContent='Creating your login…';
+    try{const r=await fetch(HOST+'/functions/v1/first-login',{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})}),j=await r.json().catch(()=>({}));
+      if(!r.ok){$('ye').textContent=j.msg||'That did not work. Try again in a minute.';return}$('sf').requestSubmit()}
+    catch{$('ye').textContent='Can\'t reach the login service. Check your connection.'}},
   syncnow(){sync(true)},signout(){C={url:C.url,key:C.key,mail:C.mail};saveC();note='';syncUI();toast('Signed out. Your numbers are still on this device.')},
   chip(b){$('f-ref').value=b.dataset.id;chips()},
   prev(){DAY=0;M=shift(M,-1);render()},next(){DAY=0;M=shift(M,1);render()},
