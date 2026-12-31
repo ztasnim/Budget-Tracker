@@ -426,7 +426,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({M,demo,v:vals(),cur:$('dlg').
 
 /* saved on this device: id -> {o:item or null, t:when it changed, u:1 if not yet synced} */
 /* the publishable key is meant to be public: sign-in and the database rules protect the numbers */
-const HOST='https://lahmzubxllfemmmggsty.supabase.co',PUB='sb_publishable_NXcPSfizvLOItmRC_NjrIg_jOf1mqYn';
+const HOST='https://vvqaurlosxkdijlehsfa.supabase.co',PUB='sb_publishable_ih5_YLDZ0zbErrqVkQ-k6Q_y723jhoq';
 const KEY='money.items',CK='money.sync';let L={},C={},note='',busy=false,again=false,timer;
 const saveC=()=>{try{localStorage.setItem(CK,JSON.stringify(C))}catch{}};
 const readL=()=>{L=JSON.parse(localStorage.getItem(KEY)||'{}')};
@@ -487,7 +487,7 @@ async function start(then){
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]});
     const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
   $('csv').hidden=$('bak').hidden=false;
-  try{localStorage.setItem('money.test','1');localStorage.removeItem('money.test');readL();C=JSON.parse(localStorage.getItem(CK)||'{}');col={doc:id=>({set:o=>set(id,o),delete:()=>set(id,null)})}}catch{canSave=false}
+  try{localStorage.setItem('money.test','1');localStorage.removeItem('money.test');readL();C=JSON.parse(localStorage.getItem(CK)||'{}');if(C.url&&C.url!==HOST){C={mail:C.mail};saveC()}col={doc:id=>({set:o=>set(id,o),delete:()=>set(id,null)})}}catch{canSave=false}
   ready=true;show();then();renameFun();navigator.storage?.persist?.();
   addEventListener('storage',e=>{if(e.key===KEY){readL();show()}if(e.key===CK)C=JSON.parse(e.newValue||'{}')});
   addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},60000);sync();
